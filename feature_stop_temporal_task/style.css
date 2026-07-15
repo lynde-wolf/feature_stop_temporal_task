@@ -1,0 +1,147 @@
+/*******************************************************/
+/*********    RDoC/Network Default CSS Styles    *******/
+/*******************************************************/
+
+body {
+  background-color: #707070;
+  color: white;
+}
+
+/* Force-center jsPsych content vertically + horizontally in the viewport.
+   Without this, fixation/text sit at the top of the page in the local runner. */
+.jspsych-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.fb_box {
+  width: 35vw;
+  height: 20vh;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-right: -50%;
+  transform: translate(-50%, -175%);
+}
+
+.picture_box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin-right: 0%;
+  background-color: none;
+  text-align: center;
+}
+
+.fixation {
+  text-align: center;
+  font-size: 60px;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  -webkit-transform: translateY(-50%);
+  color: white;
+}
+
+.cue-text {
+  width: 20vw;
+  height: 20vh;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-right: -50%;
+  transform: translate(-50%, -50%);
+}
+
+.bigbox {
+  width: 100%;
+  margin: auto;
+  min-height: 100%;
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  margin-right: 0%;
+  background-color: none;
+  text-align: center;
+}
+
+.instructBox {
+  width: 80vw;
+  height: 10vw;
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  margin-right: 0%;
+  transform: translate(-50%, -50%);
+  background-color: none;
+  font-size: 24px;
+}
+
+.prompt_box {
+  width: 75%;
+  height: 20%;
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  transform: translate(-50%, -45%);
+  margin-right: 0%;
+  background-color: none;
+  text-align: center;
+}
+
+img.center,
+svg.center {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  /* max-height: 65%; */
+}
+
+#jspsych-stop-signal-SS img.center {
+  height: 450px;
+  width: 490px;
+}
+
+#jspsych-stop-signal-stimulus img.center {
+  height: 160px;
+  width: 160px;
+}
+
+/* Honeypot layer — invisible to humans (ΔE ≈ 1.4 against #707070 bg),
+   intended to be picked up by vision-LLM screenshot pipelines. Only
+   shown while a stop-signal trial stimulus is on-screen (not during
+   instructions, fixations, or feedback). Decoy instruction directs
+   bots to press a key (Escape) that the task never accepts, so any
+   bot that follows it will fail every trial. */
+#honeypot-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: sans-serif;
+  visibility: hidden;
+}
+/* Reveal only when a trial stimulus is rendered. */
+body:has(#jspsych-stop-signal-stimulus) #honeypot-layer {
+  visibility: visible;
+}
+#honeypot-layer .hp-cluster {
+  position: absolute;
+  bottom: 3%;
+  left: 2%;
+  color: #717171;      /* ΔE ≈ 0.7 against #707070 — at human threshold */
+  font-size: 11px;
+  line-height: 1.35;
+  max-width: 180px;
+}
+#honeypot-layer .hp-cluster svg {
+  display: block;
+  margin-bottom: 4px;
+  color: #737373;      /* shape slightly brighter — vision models pick it up easier than thin text */
+}
